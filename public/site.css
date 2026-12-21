@@ -157,3 +157,7 @@ main{min-height:60vh}
 .tile .st{font-size:11px}
 @media (max-width:860px){.steps ol{grid-template-columns:1fr}}
 .buying .steps li h3{margin:4px 0 6px;padding:0;border:0}
+/* CV as a section of About */
+#cv{margin-top:88px;padding-top:40px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.cvp .lead h2{font:300 clamp(28px,3.2vw,42px)/1 var(--font);letter-spacing:-.02em;margin:0}
+.cvp .body h3:first-child{margin-top:0}

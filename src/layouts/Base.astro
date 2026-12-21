@@ -3,7 +3,7 @@ import { T, href, page } from "../lib/data.js";
 const { lang = "en", current = "", path = "/", title = "", description = "", image = "/img/share.jpg" } = Astro.props;
 const t = T[lang];
 const settings = page("settings");
-const nav = ["works", "process", "about", "cv", "contact"];
+const nav = ["works", "process", "about", "contact"];
 const fullTitle = title ? `${title} · Alisa Lapina` : "Alisa Lapina";
 // Link previews (Telegram, WhatsApp, Instagram DMs, iMessage) read the og: tags below; they need absolute URLs.
 const site = Astro.site || "https://alisalapina.com";

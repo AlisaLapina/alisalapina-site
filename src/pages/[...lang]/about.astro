@@ -1,18 +1,37 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { langPaths, langOf, page, paragraphs, T } from "../../lib/data.js";
+import { langPaths, langOf, page, pick, paragraphs, orderedWorks, href, imgSrc, T } from "../../lib/data.js";
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.params.lang);
+const t = T[lang];
 const a = page("about");
-const ru = lang === "ru" && a.statement_ru;
-const text = ru ? a.statement_ru : a.statement_en;
+const cv = page("cv");
+const photo = imgSrc(cv.photo);
+const untranslated = lang === "ru" && !a.statement_ru;
+const selected = orderedWorks().filter((w) => pick(w, "cv", lang));
 ---
-<Base lang={lang} current="about" path="/about" title={T[lang].about}>
+<Base lang={lang} current="about" path="/about" title={t.about} image={photo || undefined}>
   <section class="grid tp">
-    <div class="lead"><h1>{T[lang].about}</h1></div>
+    <div class="lead"><h1>{t.about}</h1>{photo && <img class="cvpic" src={photo} alt="Alisa Lapina" />}</div>
     <div class="body statement">
-      {lang === "ru" && !ru && <div class="m">{T.ru.notTranslated}</div>}
-      {paragraphs(text).map((p) => <p>{p}</p>)}
+      {untranslated && <div class="m">{t.notTranslated}</div>}
+      {paragraphs(pick(a, "statement", lang)).map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+  <section class="grid tp cvp" id="cv">
+    <div class="lead"><h2>{t.cv}</h2></div>
+    <div class="body">
+      <h3>{t.cvH[0]}</h3>
+      {paragraphs(pick(cv, "profile", lang)).map((p) => <p>{p}</p>)}
+      <h3>{t.cvH[1]}</h3>
+      <ul class="sw">{selected.map((w) => (
+        <li><i><a class="u" href={href(lang, `/works/${w.slug}`)}>{w.title}</a>{w.year && `, ${w.year}`}</i><span>{pick(w, "cv", lang)}</span></li>
+      ))}</ul>
+      <h3>{t.cvH[2]}</h3>
+      <p>{pick(cv, "methods", lang)}</p>
+      <h3>{t.cvH[3]}</h3>
+      {paragraphs(pick(cv, "background", lang)).map((p) => <p>{p}</p>)}
+      {cv.portfolio_pdf && <p><a class="u" href={cv.portfolio_pdf}>{t.portfolio}</a></p>}
     </div>
   </section>
 </Base>
