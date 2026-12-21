@@ -6,7 +6,8 @@ const lang = langOf(Astro.params.lang);
 const t = T[lang];
 const a = page("about");
 const cv = page("cv");
-const photo = imgSrc(cv.photo);
+const photo = imgSrc(a.photo);
+const cvPhoto = imgSrc(cv.photo);
 const untranslated = lang === "ru" && !a.statement_ru;
 const selected = orderedWorks().filter((w) => pick(w, "cv", lang));
 ---
@@ -19,7 +20,7 @@ const selected = orderedWorks().filter((w) => pick(w, "cv", lang));
     </div>
   </section>
   <section class="grid tp cvp" id="cv">
-    <div class="lead"><h2>{t.cv}</h2></div>
+    <div class="lead"><h2>{t.cv}</h2>{cvPhoto && <img class="cvpic" src={cvPhoto} alt="Alisa Lapina" loading="lazy" />}</div>
     <div class="body">
       <h3>{t.cvH[0]}</h3>
       {paragraphs(pick(cv, "profile", lang)).map((p) => <p>{p}</p>)}

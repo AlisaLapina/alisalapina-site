@@ -135,6 +135,7 @@ collections:
         file: src/content/pages/about.json
         format: json
         fields:
+          - { label: "Фото", name: photo, widget: image, required: false }
           - { label: "Текст (EN)", name: statement_en, widget: text, hint: "Абзацы разделяйте пустой строкой. Первый абзац набирается крупнее." }
           - { label: "Текст (RU)", name: statement_ru, widget: text, required: false }
       - label: "CV (раздел на странице About, фото)"
