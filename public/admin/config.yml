@@ -42,6 +42,7 @@ collections:
           - { label: "Доступна (Available)", value: "Available" }
           - { label: "Зарезервирована (Reserved)", value: "Reserved" }
           - { label: "Для выставки (Reserved for exhibition)", value: "Reserved for exhibition" }
+          - { label: "В работе (In progress)", value: "In progress" }
           - { label: "Продана (Sold)", value: "Sold" }
           - { label: "Не продаётся (Not for sale)", value: "Not for sale" }
       - { label: "Техника и материал (EN)", name: medium_en, widget: string, required: false }
@@ -85,6 +86,7 @@ collections:
     sortable_fields: [order, title, year]
     fields:
       - { label: "Название", name: title, widget: string }
+      - { label: "Название (RU)", name: title_ru, widget: string, required: false }
       - { label: "Год", name: year, widget: string, required: false }
       - { label: "Порядок на странице Works", name: order, widget: number, value_type: int, default: 1, hint: "1 — первая серия сверху" }
       - { label: "Текст о серии (EN)", name: text_en, widget: text, required: false }

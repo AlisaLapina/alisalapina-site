@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Tile from "../../components/Tile.astro";
-import { langPaths, langOf, page, works, seriesOf, href, imgSrc, T, orderedWorks, isAvailable } from "../../lib/data.js";
+import { langPaths, langOf, page, works, seriesOf, href, imgSrc, T, orderedWorks, isAvailable, seriesTitle } from "../../lib/data.js";
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.params.lang);
 const home = page("home");
@@ -20,7 +20,7 @@ const trust = (home.trust || []).map((x) => (lang === "ru" && x.text_ru) || x.te
     </div>
     {w && <figcaption>
       <span><a class="u" href={link}>{w.title}</a> <span class="m">{lang === "ru" ? w.subtitle_ru || w.subtitle_en : w.subtitle_en}</span></span>
-      {s && <a href={href(lang, `/series/${s.id}`)} class="m">{T[lang].series}: {s.title}, {s.year}</a>}
+      {s && <a href={href(lang, `/series/${s.id}`)} class="m">{T[lang].series}: {seriesTitle(s, lang)}, {s.year}</a>}
     </figcaption>}
   </figure></section>
   {tagline && (

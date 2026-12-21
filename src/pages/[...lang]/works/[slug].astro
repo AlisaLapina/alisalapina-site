@@ -1,6 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import { LANGS, works, seriesOf, photosOf, imgSrc, pick, paragraphs, href, page, STATUS, T, inches, cleanSize, sizeEach, priceLine, saatchi } from "../../../lib/data.js";
+import { LANGS, works, seriesOf, photosOf, imgSrc, pick, paragraphs, href, page, STATUS, T, inches, cleanSize, sizeEach, priceLine, saatchi, seriesTitle } from "../../../lib/data.js";
 export function getStaticPaths() {
   return LANGS.flatMap((l) =>
     Object.values(works).map((w) => ({ params: { lang: l === "ru" ? "ru" : undefined, slug: w.slug }, props: { w, lang: l } })),
@@ -34,7 +34,7 @@ const shareDesc = firstPara ? `${facts}. ${firstPara.length > 180 ? firstPara.sl
   <section class="grid wp">
     <div class="info">
       <div><h1>{w.title}{sub && <span>{sub}</span>}</h1></div>
-      {s && <a class="m" href={href(lang, `/series/${s.id}`)}>{t.series}: <span class="u">{s.title}</span></a>}
+      {s && <a class="m" href={href(lang, `/series/${s.id}`)}>{t.series}: <span class="u">{seriesTitle(s, lang)}</span></a>}
       <dl>
         {w.year && <><dt>{t.year}</dt><dd>{w.year}</dd></>}
         {medium && <><dt>{t.medium}</dt><dd>{medium}</dd></>}

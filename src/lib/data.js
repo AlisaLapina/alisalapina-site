@@ -73,9 +73,11 @@ export const paragraphs = (text) =>
     .map((p) => p.trim())
     .filter(Boolean);
 
+export const seriesTitle = (s, lang) => (lang === "ru" && s.title_ru) || s.title;
+
 export const STATUS = {
-  en: { Available: "Available", Reserved: "Reserved", "Reserved for exhibition": "Reserved for exhibition", Sold: "Sold", "Not for sale": "Not for sale" },
-  ru: { Available: "Доступна", Reserved: "Зарезервирована", "Reserved for exhibition": "Для выставки", Sold: "Продана", "Not for sale": "Не продаётся" },
+  en: { Available: "Available", Reserved: "Reserved", "Reserved for exhibition": "Reserved for exhibition", "In progress": "In progress", Sold: "Sold", "Not for sale": "Not for sale" },
+  ru: { Available: "Доступна", Reserved: "Зарезервирована", "Reserved for exhibition": "Для выставки", "In progress": "В работе", Sold: "Продана", "Not for sale": "Не продаётся" },
 };
 
 export const T = {
