@@ -64,6 +64,6 @@ const shareDesc = firstPara ? `${facts}. ${firstPara.length > 180 ? firstPara.sl
         return <figure><img src={im.src} alt={`${w.title}${cap ? ", " + cap : ""}`} loading={k ? "lazy" : undefined} />{cap && <figcaption>{cap}</figcaption>}</figure>;
       })}
     </div>
-    {list.length > 1 && <div class="pager"><a href={href(lang, `/works/${prev}`)}>{t.prev}</a><a class="m" href={href(lang, "/works")}>{t.backTo}</a><a href={href(lang, `/works/${next}`)}>{t.next}</a></div>}
   </section>
+  {list.length > 1 && <div class="pager"><a href={href(lang, `/works/${prev}`)}>{t.prev}</a><a class="m" href={href(lang, "/works")}>{t.backTo}</a><a href={href(lang, `/works/${next}`)}>{t.next}</a></div>}
 </Base>
