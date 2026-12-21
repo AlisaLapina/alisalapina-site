@@ -11,6 +11,8 @@ const s = page("settings");
     <div class="body"><dl>
       <dt>{T[lang].email}</dt><dd><a class="u" href={`mailto:${s.email}`}>{s.email}</a></dd>
       <dt>{T[lang].insta}</dt><dd><a class="u" href={`https://www.instagram.com/${s.instagram}/`} target="_blank" rel="noopener">@{s.instagram}</a></dd>
-    </dl></div>
+    </dl>
+    {((lang === "ru" && s.commissions_ru) || s.commissions_en) && <p class="m commissions">{(lang === "ru" && s.commissions_ru) || s.commissions_en}</p>}
+    </div>
   </section>
 </Base>

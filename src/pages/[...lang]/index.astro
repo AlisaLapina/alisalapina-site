@@ -1,12 +1,16 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { langPaths, langOf, page, works, seriesOf, href, imgSrc, T } from "../../lib/data.js";
+import Tile from "../../components/Tile.astro";
+import { langPaths, langOf, page, works, seriesOf, href, imgSrc, T, orderedWorks, isAvailable } from "../../lib/data.js";
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.params.lang);
 const home = page("home");
 const w = works[home.work];
 const s = w && seriesOf(w.slug);
 const link = w ? href(lang, `/works/${w.slug}`) : href(lang, "/works");
+const tagline = (lang === "ru" && home.tagline_ru) || home.tagline_en || "";
+const available = home.show_available === false ? [] : orderedWorks().filter(isAvailable).slice(0, 6);
+const trust = (home.trust || []).map((x) => (lang === "ru" && x.text_ru) || x.text_en).filter(Boolean);
 ---
 <Base lang={lang} path="/">
   <section class="home"><figure>
@@ -19,4 +23,15 @@ const link = w ? href(lang, `/works/${w.slug}`) : href(lang, "/works");
       {s && <a href={href(lang, `/series/${s.id}`)} class="m">{T[lang].series}: {s.title}, {s.year}</a>}
     </figcaption>}
   </figure></section>
+  {tagline && (
+    <section class="intro"><p>{tagline}</p><a class="req" href={`${href(lang, "/works")}#available`}>{T[lang].viewAvailable}</a></section>
+  )}
+  {available.length > 0 && (
+    <section class="series avail">
+      <div class="series-head"><h2>{T[lang].availableNow}</h2></div>
+      <div class="tiles">{available.map((x) => <Tile work={x} lang={lang} />)}</div>
+    </section>
+  )}
+  {trust.length > 0 && <ul class="trust">{trust.map((x) => <li>{x}</li>)}</ul>}
+
 </Base>

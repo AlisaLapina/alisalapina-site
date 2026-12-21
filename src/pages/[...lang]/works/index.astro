@@ -6,10 +6,36 @@ export const getStaticPaths = langPaths;
 const lang = langOf(Astro.params.lang);
 ---
 <Base lang={lang} current="works" path="/works" title={T[lang].works}>
+  <div class="filter" role="group" aria-label={T[lang].filterLabel}>
+    <button type="button" data-filter="all" aria-pressed="true">{T[lang].all}</button>
+    <button type="button" data-filter="available" aria-pressed="false">{T[lang].available}</button>
+  </div>
   {series.map((s) => (
     <section class="series">
       <div class="series-head"><h2>{s.title} <span class="m">{s.year}</span></h2><a class="u m" href={href(lang, `/series/${s.id}`)}>{T[lang].aboutSeries}</a></div>
       <div class="tiles">{s.works.map((id) => <Tile work={works[id]} lang={lang} />)}</div>
     </section>
   ))}
+  <script is:inline>
+    (() => {
+      const btns = document.querySelectorAll("[data-filter]");
+      const apply = (mode) => {
+        btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === mode)));
+        document.querySelectorAll(".series").forEach((sec) => {
+          let shown = 0;
+          sec.querySelectorAll(".tile").forEach((t) => {
+            const on = mode === "all" || t.dataset.available === "1";
+            t.hidden = !on;
+            if (on) shown++;
+          });
+          sec.hidden = shown === 0;
+        });
+      };
+      btns.forEach((b) => b.addEventListener("click", () => {
+        apply(b.dataset.filter);
+        history.replaceState(null, "", b.dataset.filter === "available" ? "#available" : location.pathname);
+      }));
+      apply(location.hash === "#available" ? "available" : "all");
+    })();
+  </script>
 </Base>

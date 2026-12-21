@@ -1,6 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import { LANGS, works, seriesOf, photosOf, imgSrc, pick, paragraphs, href, page, STATUS, T } from "../../../lib/data.js";
+import { LANGS, works, seriesOf, photosOf, imgSrc, pick, paragraphs, href, page, STATUS, T, inches, cleanSize, priceLine, saatchi } from "../../../lib/data.js";
 export function getStaticPaths() {
   return LANGS.flatMap((l) =>
     Object.values(works).map((w) => ({ params: { lang: l === "ru" ? "ru" : undefined, slug: w.slug }, props: { w, lang: l } })),
@@ -19,7 +19,12 @@ const desc = pick(w, "description", lang);
 const email = page("settings").email;
 const sub = lang === "ru" ? w.subtitle_ru || w.subtitle_en : w.subtitle_en;
 const shareImg = (w.thumb ? imgSrc(w.thumb) : photos[0]?.src) || undefined;
-const facts = [sub, w.year, medium, w.size && `${w.size} ${t.cm}`].filter(Boolean).join(" · ");
+const size = cleanSize(w.size);
+const sizeIn = inches(w.size);
+const price = priceLine(w, lang);
+const saatchiUrl = saatchi(w);
+const mail = `mailto:${email}?subject=${encodeURIComponent(`${t.inquiryPrefix}: ${w.title}`)}`;
+const facts = [sub, w.year, medium, size && `${size} ${t.cm}`].filter(Boolean).join(" · ");
 const firstPara = paragraphs(desc)[0] || "";
 const shareDesc = firstPara ? `${facts}. ${firstPara.length > 180 ? firstPara.slice(0, 177).trimEnd() + "…" : firstPara}` : facts;
 ---
@@ -31,12 +36,19 @@ const shareDesc = firstPara ? `${facts}. ${firstPara.length > 180 ? firstPara.sl
       <dl>
         {w.year && <><dt>{t.year}</dt><dd>{w.year}</dd></>}
         {medium && <><dt>{t.medium}</dt><dd>{medium}</dd></>}
-        {w.size && <><dt>{t.size}</dt><dd>{w.size} {t.cm}</dd></>}
+        {size && <><dt>{t.size}</dt><dd>{size} {t.cm}{sizeIn && <span class="m"> · {sizeIn} {t.in}</span>}</dd></>}
+        {w.weight_kg && <><dt>{t.weight}</dt><dd>{String(w.weight_kg).replace(",", ".")} {t.kg}</dd></>}
+        {w.edition && <><dt>{t.edition}</dt><dd>{w.edition}</dd></>}
         {w.after && <><dt>{t.after}</dt><dd>{w.after}</dd></>}
         {w.status && <><dt>{t.status}</dt><dd class={w.status === "Available" ? "av" : undefined}>{STATUS[lang][w.status]}</dd></>}
+        {price && <><dt>{t.price}</dt><dd>{price}</dd></>}
       </dl>
-      {w.status === "Available" && (
-        <details class="reqd"><summary class="req">{t.req}</summary><p class="reqbox">{t.reqText(email)}</p></details>
+      {(w.status === "Available" || saatchiUrl) && (
+        <div class="buy">
+          {w.status === "Available" && <a class="req" href={mail}>{t.inquire}</a>}
+          {saatchiUrl && <a class="req ghost" href={saatchiUrl} target="_blank" rel="noopener">{t.saatchi}</a>}
+          {w.status === "Available" && <p class="m buynote">{email}</p>}
+        </div>
       )}
       {desc && (
         <div class="acc"><details open><summary>{t.description}</summary><div class="desc">{paragraphs(desc).map((p) => <p set:html={p.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>")} />)}</div></details></div>

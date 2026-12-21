@@ -1,5 +1,14 @@
 {
   "work": "flowers",
   "image_left": "/img/home-flowers-white.jpg",
-  "image_right": "/img/home-flowers-wood.jpg"
+  "image_right": "/img/home-flowers-wood.jpg",
+  "tagline_en": "Relief objects reconstructed from historical images through digital fabrication.",
+  "tagline_ru": "Рельефы и объекты, собранные из исторических изображений средствами цифрового производства.",
+  "show_available": true,
+  "trust": [
+    {
+      "text_en": "Worldwide shipping from Belgrade",
+      "text_ru": "Доставка по всему миру из Белграда"
+    }
+  ]
 }

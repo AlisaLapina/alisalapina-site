@@ -46,7 +46,12 @@ collections:
       - { label: "Техника и материал (EN)", name: medium_en, widget: string, required: false }
       - { label: "Техника и материал (RU)", name: medium_ru, widget: string, required: false }
       - { label: "Размер, см", name: size, widget: string, required: false, hint: "В × Ш × Г, например 70 × 95 × 8. «см» сайт добавит сам." }
+      - { label: "Вес, кг", name: weight_kg, widget: string, required: false, hint: "Например 2.4. «kg» сайт добавит сам." }
+      - { label: "Тираж", name: edition, widget: string, required: false, hint: "Unique или Edition of 3 (по-английски, так и выводится)." }
       - { label: "По мотивам", name: after, widget: string, required: false, hint: "Автор, название оригинала, год" }
+      - { label: "Цена, EUR", name: price_eur, widget: number, value_type: int, required: false, hint: "Только число. На сайте: «€X + shipping», и только у работ со статусом Available. Должна совпадать с ценой на Saatchi." }
+      - { label: "Цена по запросу", name: price_on_request, widget: boolean, default: false, required: false, hint: "Включите, чтобы вместо цены писать «Price on request», даже если число заполнено." }
+      - { label: "Ссылка на Saatchi Art", name: saatchi_url, widget: string, required: false, hint: "Полная ссылка https://… на эту работу. Пусто — кнопки нет." }
       - { label: "Описание (EN)", name: description_en, widget: text, required: false, hint: "Абзацы разделяйте пустой строкой. Пусто — блок Description не показывается." }
       - { label: "Описание (RU)", name: description_ru, widget: text, required: false }
       - { label: "Строка для CV (EN)", name: cv_en, widget: text, required: false, hint: "Короткое описание для раздела Selected works в CV. Пусто — работы нет в CV." }
@@ -56,7 +61,7 @@ collections:
         name: images
         widget: list
         required: false
-        hint: "Первое фото — главное на странице работы. Порядок меняется перетаскиванием. Без фото работа показывается в сетке как «Photo coming»."
+        hint: "Первое фото — главное на странице работы. Порядок меняется перетаскиванием. Полезно для покупателя: общий вид, в интерьере, макро фактуры, обратная сторона с креплением. Без фото работа показывается в сетке как «Photo coming»."
         summary: "{{fields.caption_en}}"
         fields:
           - { label: "Фото", name: src, widget: image }
@@ -107,6 +112,18 @@ collections:
         file: src/content/pages/home.json
         format: json
         fields:
+          - { label: "Строка о вас (EN)", name: tagline_en, widget: string, required: false, hint: "Одна строка под картинками. Пусто — не показывается." }
+          - { label: "Строка о вас (RU)", name: tagline_ru, widget: string, required: false }
+          - { label: "Показывать блок «Available now»", name: show_available, widget: boolean, default: true, hint: "Сетка из работ со статусом Available, до 6 штук, в порядке серий." }
+          - label: "Плашки доверия"
+            name: trust
+            widget: list
+            required: false
+            hint: "Пишите только то, что правда для каждой продажи. Пусто — блок не показывается."
+            summary: "{{fields.text_en}}"
+            fields:
+              - { label: "Текст (EN)", name: text_en, widget: string }
+              - { label: "Текст (RU)", name: text_ru, widget: string, required: false }
           - { label: "Работа, на которую ведут картинки", name: work, widget: relation, collection: works, value_field: "{{slug}}", search_fields: [title], display_fields: [title] }
           - { label: "Картинка слева", name: image_left, widget: image }
           - { label: "Картинка справа", name: image_right, widget: image, hint: "Чтобы картина была одного размера на обеих, кадрируйте фото одинаково." }
@@ -150,5 +167,7 @@ collections:
         file: src/content/pages/settings.json
         format: json
         fields:
+          - { label: "Строка про заказы (EN)", name: commissions_en, widget: string, required: false, hint: "Например: For site-specific commissions, please reach out via email. Пусто — не показывается." }
+          - { label: "Строка про заказы (RU)", name: commissions_ru, widget: string, required: false }
           - { label: "Email", name: email, widget: string }
           - { label: "Instagram (без @)", name: instagram, widget: string }

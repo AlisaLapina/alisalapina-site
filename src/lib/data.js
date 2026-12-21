@@ -38,6 +38,23 @@ export const photosOf = (w) => {
 };
 export const hasImages = (w) => photosOf(w).length > 0;
 
+// "70 × 95 × 8" (also x, Cyrillic х, decimal commas) -> "27.6 × 37.4 × 3.1"; "" when the text is not plain numbers.
+export const inches = (size) => {
+  const parts = String(size || "").split(/\s*[×xхX*]\s*/).map((p) => p.trim().replace(",", "."));
+  if (!parts.length || parts.some((p) => !/^\d+(\.\d+)?$/.test(p))) return "";
+  return parts.map((p) => (Number(p) / 2.54).toFixed(1).replace(/\.0$/, "")).join(" × ");
+};
+export const cleanSize = (size) => String(size || "").replace(/\s*[×xхX*]\s*/g, " × ").trim();
+
+// Price line: only Available works show a price. Empty string means "show nothing".
+export const priceLine = (w, lang) => {
+  if (w.status !== "Available") return "";
+  if (w.price_on_request || !(Number(w.price_eur) > 0)) return T[lang].onRequest;
+  return `€${Number(w.price_eur).toLocaleString("en-US")} + ${T[lang].shipping}`;
+};
+export const saatchi = (w) => (/^https:\/\//.test(w.saatchi_url || "") ? w.saatchi_url : "");
+export const isAvailable = (w) => w.status === "Available";
+
 // Works in site order (series order, then order inside a series).
 export const orderedWorks = () => series.flatMap((s) => s.works.map((id) => works[id]));
 
@@ -65,6 +82,9 @@ export const T = {
     prev: "← Previous", next: "Next →", backTo: "All works",
     cvH: ["Profile", "Selected works", "Practice / methods", "Professional background"],
     portfolio: "Portfolio (PDF)", email: "Email", insta: "Instagram", notTranslated: "",
+    weight: "Weight", kg: "kg", in: "in", edition: "Edition", price: "Price", onRequest: "Price on request", shipping: "shipping",
+    inquire: "Inquire", inquiryPrefix: "Inquiry", saatchi: "Buy on Saatchi Art", available: "Available", all: "All",
+    availableNow: "Available now", viewAvailable: "View available works", filterLabel: "Show",
   },
   ru: {
     works: "Работы", process: "Процесс", about: "О практике", cv: "CV", contact: "Контакты",
@@ -74,6 +94,9 @@ export const T = {
     prev: "← Предыдущая", next: "Следующая →", backTo: "Все работы",
     cvH: ["Профиль", "Избранные работы", "Практика / методы", "Профессиональный опыт"],
     portfolio: "Портфолио (PDF)", email: "Почта", insta: "Instagram", notTranslated: "Русская версия текста появится позже.",
+    weight: "Вес", kg: "кг", in: "in", edition: "Тираж", price: "Цена", onRequest: "Цена по запросу", shipping: "доставка",
+    inquire: "Написать о работе", inquiryPrefix: "Inquiry", saatchi: "Купить на Saatchi Art", available: "Доступные", all: "Все",
+    availableNow: "Доступно сейчас", viewAvailable: "Доступные работы", filterLabel: "Показать",
   },
 };
 
