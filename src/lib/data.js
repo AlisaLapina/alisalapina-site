@@ -84,7 +84,7 @@ export const T = {
     portfolio: "Portfolio (PDF)", email: "Email", insta: "Instagram", notTranslated: "",
     weight: "Weight", kg: "kg", in: "in", edition: "Edition", price: "Price", onRequest: "Price on request", shipping: "shipping",
     inquire: "Inquire", inquiryPrefix: "Inquiry", saatchi: "Buy on Saatchi Art", available: "Available", all: "All",
-    availableNow: "Available now", viewAvailable: "View available works", filterLabel: "Show",
+    availableNow: "Available now", viewAvailable: "View available works", filterLabel: "Show", buying: "Buying & shipping", howBuying: "How buying works",
   },
   ru: {
     works: "Работы", process: "Процесс", about: "О практике", cv: "CV", contact: "Контакты",
@@ -96,7 +96,7 @@ export const T = {
     portfolio: "Портфолио (PDF)", email: "Почта", insta: "Instagram", notTranslated: "Русская версия текста появится позже.",
     weight: "Вес", kg: "кг", in: "in", edition: "Тираж", price: "Цена", onRequest: "Цена по запросу", shipping: "доставка",
     inquire: "Написать о работе", inquiryPrefix: "Inquiry", saatchi: "Купить на Saatchi Art", available: "Доступные", all: "Все",
-    availableNow: "Доступно сейчас", viewAvailable: "Доступные работы", filterLabel: "Показать",
+    availableNow: "Доступно сейчас", viewAvailable: "Доступные работы", filterLabel: "Показать", buying: "Покупка и доставка", howBuying: "Как купить работу",
   },
 };
 

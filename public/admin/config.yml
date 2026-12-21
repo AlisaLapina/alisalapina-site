@@ -162,6 +162,42 @@ collections:
               - { label: "Фото", name: src, widget: image }
               - { label: "Подпись (EN)", name: caption_en, widget: string, required: false }
               - { label: "Подпись (RU)", name: caption_ru, widget: string, required: false }
+      - label: "Покупка и доставка"
+        name: buying
+        file: src/content/pages/buying.json
+        format: json
+        fields:
+          - label: "Строки под кнопкой Inquire"
+            name: card_notes
+            widget: list
+            required: false
+            hint: "Видны на странице каждой доступной работы."
+            summary: "{{fields.text_en}}"
+            fields:
+              - { label: "Текст (EN)", name: text_en, widget: string }
+              - { label: "Текст (RU)", name: text_ru, widget: string, required: false }
+          - label: "Шаги покупки"
+            name: steps
+            widget: list
+            required: false
+            hint: "Видны внизу страницы Works и на странице «Buying & shipping»."
+            summary: "{{fields.title_en}}"
+            fields:
+              - { label: "Заголовок (EN)", name: title_en, widget: string }
+              - { label: "Заголовок (RU)", name: title_ru, widget: string, required: false }
+              - { label: "Текст (EN)", name: text_en, widget: text }
+              - { label: "Текст (RU)", name: text_ru, widget: text, required: false }
+          - label: "Разделы страницы"
+            name: sections
+            widget: list
+            required: false
+            hint: "Доставка, подлинность, повреждения. Абзацы разделяйте пустой строкой."
+            summary: "{{fields.title_en}}"
+            fields:
+              - { label: "Заголовок (EN)", name: title_en, widget: string }
+              - { label: "Заголовок (RU)", name: title_ru, widget: string, required: false }
+              - { label: "Текст (EN)", name: text_en, widget: text }
+              - { label: "Текст (RU)", name: text_ru, widget: text, required: false }
       - label: "Контакты"
         name: settings
         file: src/content/pages/settings.json

@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+import Steps from "../../components/Steps.astro";
+import { langPaths, langOf, page, pick, paragraphs, T } from "../../lib/data.js";
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const sections = (page("buying").sections || []).filter((x) => x.title_en);
+const email = page("settings").email;
+const lead = pick(sections[0], "text", lang);
+---
+<Base lang={lang} current="buying" path="/buying" title={T[lang].buying} description={paragraphs(lead)[0]}>
+  <section class="grid tp buying">
+    <div class="lead"><h1>{T[lang].buying}</h1></div>
+    <div class="body">
+      <Steps lang={lang} heading={false} />
+      {sections.map((x) => <><h3>{pick(x, "title", lang)}</h3>{paragraphs(pick(x, "text", lang)).map((p) => <p>{p}</p>)}</>)}
+      <p><a class="u" href={`mailto:${email}`}>{email}</a></p>
+    </div>
+  </section>
+</Base>

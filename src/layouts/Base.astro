@@ -58,7 +58,7 @@ const desc = description || statement.split(/\n\s*\n/)[0].trim() || "Alisa Lapin
   <footer>
     <span>© {new Date().getFullYear()} Alisa Lapina</span>
     <span>
-      <a href={`https://www.instagram.com/${settings.instagram}/`} target="_blank" rel="noopener">Instagram</a> · <a href={`mailto:${settings.email}`}>{settings.email}</a>
+      <a href={href(lang, "/buying")}>{t.buying}</a> · <a href={`https://www.instagram.com/${settings.instagram}/`} target="_blank" rel="noopener">Instagram</a> · <a href={`mailto:${settings.email}`}>{settings.email}</a>
     </span>
   </footer>
 </body>

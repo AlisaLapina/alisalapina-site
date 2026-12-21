@@ -1,0 +1,56 @@
+{
+  "card_notes": [
+    {
+      "text_en": "I reply personally.",
+      "text_ru": "Отвечаю лично."
+    },
+    {
+      "text_en": "Signed, with a certificate of authenticity.",
+      "text_ru": "Работа подписана, к ней прилагается сертификат подлинности."
+    },
+    {
+      "text_en": "Ships worldwide from Belgrade.",
+      "text_ru": "Доставка по всему миру из Белграда."
+    }
+  ],
+  "steps": [
+    {
+      "title_en": "Send an inquiry",
+      "title_ru": "Напишите мне",
+      "text_en": "Use the button on any available work. Tell me which city it would go to and ask anything you want to know.",
+      "text_ru": "Кнопка есть на странице каждой доступной работы. Укажите город доставки и задайте любые вопросы."
+    },
+    {
+      "title_en": "We agree on details",
+      "title_ru": "Договоримся о деталях",
+      "text_en": "I confirm availability, the price and the cost of shipping to your address.",
+      "text_ru": "Я подтвержу наличие, цену и стоимость доставки до вашего адреса."
+    },
+    {
+      "title_en": "Pay by invoice",
+      "title_ru": "Оплатите по счёту",
+      "text_en": "You receive an invoice with payment details. The work ships after payment.",
+      "text_ru": "Вы получите счёт с реквизитами. Работа отправляется после оплаты."
+    }
+  ],
+  "sections": [
+    {
+      "title_en": "Shipping",
+      "title_ru": "Доставка",
+      "text_en": "Works ship worldwide from Belgrade, Serbia. The cost and delivery time depend on the work and the destination, so we agree on both before you pay.\n\nImport duties and taxes in your country are not included in the price and are paid by the buyer.",
+      "text_ru": "Работы отправляются по всему миру из Белграда, Сербия. Стоимость и срок зависят от работы и адреса, поэтому мы согласуем их до оплаты.\n\nТаможенные пошлины и налоги в вашей стране не входят в цену, их оплачивает покупатель."
+    },
+    {
+      "title_en": "Authenticity",
+      "title_ru": "Подлинность",
+      "text_en": "Every work is signed and comes with a certificate of authenticity.",
+      "text_ru": "Каждая работа подписана, к ней прилагается сертификат подлинности."
+    },
+    {
+      "title_en": "If a work arrives damaged",
+      "title_ru": "Если работа пришла повреждённой",
+      "text_en": "Photograph the work, the box and the packaging, keep all of the packaging, and write to me straight away. If the work was damaged in transit, I will repair or remake the damaged part.",
+      "text_ru": "Сфотографируйте работу, коробку и упаковку, сохраните всю упаковку и сразу напишите мне. Если работа повредилась в пути, я восстановлю или заново изготовлю повреждённую часть."
+    }
+  ]
+}

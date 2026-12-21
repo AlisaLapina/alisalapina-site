@@ -1,0 +1,11 @@
+---
+import { page, pick, T } from "../lib/data.js";
+const { lang, heading = true } = Astro.props;
+const steps = (page("buying").steps || []).filter((x) => x.title_en);
+---
+{steps.length > 0 && (
+  <section class="steps">
+    {heading && <h2>{T[lang].howBuying}</h2>}
+    <ol>{steps.map((x) => <li><h3>{pick(x, "title", lang)}</h3><p>{pick(x, "text", lang)}</p></li>)}</ol>
+  </section>
+)}

@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import Tile from "../../../components/Tile.astro";
+import Steps from "../../../components/Steps.astro";
 import { langPaths, langOf, series, works, href, T } from "../../../lib/data.js";
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.params.lang);
@@ -16,6 +17,8 @@ const lang = langOf(Astro.params.lang);
       <div class="tiles">{s.works.map((id) => <Tile work={works[id]} lang={lang} />)}</div>
     </section>
   ))}
+  <Steps lang={lang} />
+  <p class="steps-more"><a class="u" href={href(lang, "/buying")}>{T[lang].buying}</a></p>
   <script is:inline>
     (() => {
       const btns = document.querySelectorAll("[data-filter]");

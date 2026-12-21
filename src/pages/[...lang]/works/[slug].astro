@@ -23,6 +23,7 @@ const size = cleanSize(w.size);
 const sizeIn = inches(w.size);
 const price = priceLine(w, lang);
 const saatchiUrl = saatchi(w);
+const notes = (page("buying").card_notes || []).map((x) => pick(x, "text", lang)).filter(Boolean);
 const mail = `mailto:${email}?subject=${encodeURIComponent(`${t.inquiryPrefix}: ${w.title}`)}`;
 const facts = [sub, w.year, medium, size && `${size} ${t.cm}`].filter(Boolean).join(" · ");
 const firstPara = paragraphs(desc)[0] || "";
@@ -48,6 +49,7 @@ const shareDesc = firstPara ? `${facts}. ${firstPara.length > 180 ? firstPara.sl
           {w.status === "Available" && <a class="req" href={mail}>{t.inquire}</a>}
           {saatchiUrl && <a class="req ghost" href={saatchiUrl} target="_blank" rel="noopener">{t.saatchi}</a>}
           {w.status === "Available" && <p class="m buynote">{email}</p>}
+          {w.status === "Available" && <ul class="notes">{notes.map((n) => <li>{n}</li>)}<li><a class="u" href={href(lang, "/buying")}>{t.buying}</a></li></ul>}
         </div>
       )}
       {desc && (
