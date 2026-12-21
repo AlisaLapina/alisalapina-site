@@ -41,6 +41,7 @@ collections:
         options:
           - { label: "Доступна (Available)", value: "Available" }
           - { label: "Зарезервирована (Reserved)", value: "Reserved" }
+          - { label: "Для выставки (Reserved for exhibition)", value: "Reserved for exhibition" }
           - { label: "Продана (Sold)", value: "Sold" }
           - { label: "Не продаётся (Not for sale)", value: "Not for sale" }
       - { label: "Техника и материал (EN)", name: medium_en, widget: string, required: false }

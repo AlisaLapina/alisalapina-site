@@ -15,6 +15,6 @@ const price = priceLine(w, lang);
     <a class="u" href={link}>{w.title}</a>
     <span class="m">{meta}</span>
     {w.status === "Available" && <span class="av">{STATUS[lang].Available}{price && <span class="m"> · {price}</span>}</span>}
-    {(w.status === "Sold" || w.status === "Reserved") && <span class="m st">{STATUS[lang][w.status]}</span>}
+    {["Sold", "Reserved", "Reserved for exhibition"].includes(w.status) && <span class="m st">{STATUS[lang][w.status]}</span>}
   </div>
 </div>

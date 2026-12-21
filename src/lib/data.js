@@ -74,8 +74,8 @@ export const paragraphs = (text) =>
     .filter(Boolean);
 
 export const STATUS = {
-  en: { Available: "Available", Reserved: "Reserved", Sold: "Sold", "Not for sale": "Not for sale" },
-  ru: { Available: "Доступна", Reserved: "Зарезервирована", Sold: "Продана", "Not for sale": "Не продаётся" },
+  en: { Available: "Available", Reserved: "Reserved", "Reserved for exhibition": "Reserved for exhibition", Sold: "Sold", "Not for sale": "Not for sale" },
+  ru: { Available: "Доступна", Reserved: "Зарезервирована", "Reserved for exhibition": "Для выставки", Sold: "Продана", "Not for sale": "Не продаётся" },
 };
 
 export const T = {
