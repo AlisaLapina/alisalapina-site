@@ -1,26 +1,66 @@
 {
-  "intro_en": "Monthly notes from the studio: modelling, printing, finishing. The engineering side of the work.",
-  "intro_ru": "Заметки из мастерской раз в месяц: моделирование, печать, обработка. Инженерная сторона работы.",
+  "intro_en": "From a source image to a relief: modelling, printing, assembly, finishing.",
+  "intro_ru": "От исходного образа к рельефу: моделирование, печать, сборка, обработка.",
   "images": [
     {
-      "src": "/img/process-1.jpg",
-      "caption_en": "",
-      "caption_ru": ""
-    },
-    {
       "src": "/img/process-2.jpg",
-      "caption_en": "",
-      "caption_ru": ""
+      "caption_en": "Source images and sketches",
+      "caption_ru": "Источники и эскизы"
     },
     {
       "src": "/img/process-3.jpg",
-      "caption_en": "",
-      "caption_ru": ""
+      "caption_en": "Printed lily for Summer Garden",
+      "caption_ru": "Напечатанная лилия для Summer Garden"
+    },
+    {
+      "src": "/img/process-5.jpg",
+      "caption_en": "Hunting Party: cutting plan at full size",
+      "caption_ru": "Hunting Party: схема раскроя в полный размер"
+    },
+    {
+      "src": "/img/process-6.jpg",
+      "caption_en": "Hunting Party: planning the joints",
+      "caption_ru": "Hunting Party: план соединений"
+    },
+    {
+      "src": "/img/process-7.jpg",
+      "caption_en": "Hunting Party: placing the printed parts",
+      "caption_ru": "Hunting Party: раскладка напечатанных частей"
+    },
+    {
+      "src": "/img/process-8.jpg",
+      "caption_en": "Hunting Party: assembling the frame",
+      "caption_ru": "Hunting Party: сборка рамы"
+    },
+    {
+      "src": "/img/process-9.jpg",
+      "caption_en": "Hunting Party: relief and frame together",
+      "caption_ru": "Hunting Party: рельеф и рама вместе"
+    },
+    {
+      "src": "/img/process-1.jpg",
+      "caption_en": "Lady Campbell: relief and a frame",
+      "caption_ru": "Lady Campbell: рельеф и рама"
+    },
+    {
+      "src": "/img/process-11.jpg",
+      "caption_en": "Flowers in clear plastic, fresh off the printer",
+      "caption_ru": "Flowers в прозрачном пластике, сразу после печати"
+    },
+    {
+      "src": "/img/process-12.jpg",
+      "caption_en": "Flowers in clear plastic, close-up",
+      "caption_ru": "Flowers в прозрачном пластике, крупно"
     },
     {
       "src": "/img/process-4.jpg",
-      "caption_en": "",
-      "caption_ru": ""
+      "caption_en": "The wall of works, September 2026",
+      "caption_ru": "Стена с работами, сентябрь 2026"
+    },
+    {
+      "src": "/img/process-10.jpg",
+      "caption_en": "Hanging the works",
+      "caption_ru": "Развеска работ"
     }
   ]
 }

@@ -17,8 +17,18 @@
   "images": [
     {
       "src": "/img/full-cry-close.jpg",
+      "caption_en": "Front",
+      "caption_ru": "Вид спереди"
+    },
+    {
+      "src": "/img/full-cry-detail.jpg",
       "caption_en": "Detail",
       "caption_ru": "Деталь"
+    },
+    {
+      "src": "/img/full-cry-back.jpg",
+      "caption_en": "Back: connectors joining the printed parts",
+      "caption_ru": "Оборот: соединения напечатанных частей"
     },
     {
       "src": "/img/full-cry-view.jpg",

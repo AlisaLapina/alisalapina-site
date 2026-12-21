@@ -29,6 +29,7 @@ const selected = orderedWorks().filter((w) => pick(w, "cv", lang));
       ))}</ul>
       <h3>{t.cvH[2]}</h3>
       <p>{pick(cv, "methods", lang)}</p>
+      {pick(cv, "education", lang) && <><h3>{t.cvH[4]}</h3>{paragraphs(pick(cv, "education", lang)).map((p) => <p>{p}</p>)}</>}
       <h3>{t.cvH[3]}</h3>
       {paragraphs(pick(cv, "background", lang)).map((p) => <p>{p}</p>)}
       {cv.portfolio_pdf && <p><a class="u" href={cv.portfolio_pdf}>{t.portfolio}</a></p>}

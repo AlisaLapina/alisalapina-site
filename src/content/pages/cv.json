@@ -1,10 +1,12 @@
 {
   "photo": "/img/alisa-studio.jpg",
-  "profile_en": "Alisa Lapina is an artist based in Belgrade. With a professional background in science, technology and analytics, she develops both the artistic and technical systems used to produce her work. FRAGMENT is her independent artistic practice.",
-  "profile_ru": "",
+  "profile_en": "Alisa Lapina (b. 1995) is a visual artist working with digital fabrication, relief, sculpture and spatial installation. She lives and works in Belgrade. Drawing on her background in science, robotics and IT, she develops her own digital and fabrication pipelines, integrating engineering methods into her artistic practice.",
+  "profile_ru": "Алиса Лапина (р. 1995) — визуальная художница, работающая в области цифрового производства, рельефа, скульптуры и пространственной инсталляции. Живёт и работает в Белграде. Опираясь на опыт в науке, робототехнике и IT, она разрабатывает собственные цифровые и производственные пайплайны, интегрируя инженерные методы в художественную практику.",
   "methods_en": "3D modelling · digital fabrication · additive manufacturing · relief · computer vision · algorithmic image processing · custom digital tools and production systems",
   "methods_ru": "",
-  "background_en": "Professional experience in science, IT and analytics. Technical and analytical training informs the development and fabrication of the work, including custom modelling workflows, production engineering and computational tools.",
-  "background_ru": "",
-  "portfolio_pdf": ""
+  "background_en": "Author of 20+ scientific publications on robotics, flexible manufacturing systems and machine learning (Google Scholar h-index 6)\n\nData Scientist, Laboratory of Neuroscience and Human Behaviour\n\nGame analyst / product analyst at major technology companies\n\nSince 2025: independent artistic practice, Belgrade",
+  "background_ru": "Автор более 20 научных публикаций по робототехнике, гибким производственным системам и машинному обучению (Google Scholar: h-index 6)\n\nData Scientist в Лаборатории нейронаук и поведения человека\n\nGame analyst / product analyst в крупных технологических компаниях\n\nС 2025 года: независимая художественная практика, Белград",
+  "portfolio_pdf": "",
+  "education_en": "MSc in Robotics, Bauman Moscow State Technical University, Moscow\n\nPostgraduate studies in robotics and mechatronics",
+  "education_ru": "Магистр робототехники, МГТУ им. Н. Э. Баумана, Москва\n\nАспирантура в области робототехники и мехатроники"
 }

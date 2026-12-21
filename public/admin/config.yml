@@ -145,8 +145,10 @@ collections:
           - { label: "Profile (RU)", name: profile_ru, widget: text, required: false }
           - { label: "Practice / methods (EN)", name: methods_en, widget: text }
           - { label: "Practice / methods (RU)", name: methods_ru, widget: text, required: false }
-          - { label: "Professional background (EN)", name: background_en, widget: text }
-          - { label: "Professional background (RU)", name: background_ru, widget: text, required: false }
+          - { label: "Education (EN)", name: education_en, widget: text, required: false, hint: "Каждый пункт через пустую строку." }
+          - { label: "Education (RU)", name: education_ru, widget: text, required: false }
+          - { label: "Science & IT (EN)", name: background_en, widget: text, hint: "Каждый пункт через пустую строку." }
+          - { label: "Science & IT (RU)", name: background_ru, widget: text, required: false }
           - { label: "Портфолио (PDF)", name: portfolio_pdf, widget: file, required: false }
       - label: "Process"
         name: process
