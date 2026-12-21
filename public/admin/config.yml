@@ -45,7 +45,7 @@ collections:
           - { label: "Не продаётся (Not for sale)", value: "Not for sale" }
       - { label: "Техника и материал (EN)", name: medium_en, widget: string, required: false }
       - { label: "Техника и материал (RU)", name: medium_ru, widget: string, required: false }
-      - { label: "Размер, см", name: size, widget: string, required: false, hint: "В × Ш × Г, например 70 × 95 × 8. «см» сайт добавит сам." }
+      - { label: "Размер, см", name: size, widget: string, required: false, hint: "В × Ш × Г, например 70 × 95 × 8. «см» сайт добавит сам. Для триптиха, если размер одной панели: 20 × 24 each." }
       - { label: "Вес, кг", name: weight_kg, widget: string, required: false, hint: "Например 2.4. «kg» сайт добавит сам." }
       - { label: "Тираж", name: edition, widget: string, required: false, hint: "Unique или Edition of 3 (по-английски, так и выводится)." }
       - { label: "По мотивам", name: after, widget: string, required: false, hint: "Автор, название оригинала, год" }

@@ -4,10 +4,10 @@
   "subtitle_en": "triptych",
   "subtitle_ru": "триптих",
   "year": "2025",
-  "status": "Reserved",
+  "status": "Available",
   "medium_en": "Digital fabrication, PLA",
   "medium_ru": "",
-  "size": "20 × 24",
+  "size": "20 × 24 each",
   "after": "",
   "description_en": "Summer Garden comes from a more personal source. Lilies, peonies and roses are flowers I associate with the gardens of my childhood and with the oversized bouquets gathered for the first day of school. I reconstructed them as three monochrome reliefs, removing the colour that would normally distinguish one flower from another. Unlike the other works in Florals, this triptych does not begin with an art-historical image, but with a remembered one.",
   "description_ru": "",
@@ -40,5 +40,6 @@
       "caption_en": "Installation view",
       "caption_ru": "Вид экспозиции"
     }
-  ]
+  ],
+  "price_eur": 950
 }

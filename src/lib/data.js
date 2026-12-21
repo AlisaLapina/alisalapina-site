@@ -38,13 +38,18 @@ export const photosOf = (w) => {
 };
 export const hasImages = (w) => photosOf(w).length > 0;
 
+// "20 × 24 each" marks a size per panel; the word is moved after the units.
+const EACH = /\s*(each|каждая|каждый)\s*$/i;
+const bareSize = (size) => String(size || "").replace(EACH, "").trim();
+export const sizeEach = (size, lang) => (EACH.test(String(size || "")) ? T[lang].each : "");
+
 // "70 × 95 × 8" (also x, Cyrillic х, decimal commas) -> "27.6 × 37.4 × 3.1"; "" when the text is not plain numbers.
 export const inches = (size) => {
-  const parts = String(size || "").split(/\s*[×xхX*]\s*/).map((p) => p.trim().replace(",", "."));
+  const parts = bareSize(size).split(/\s*[×xхX*]\s*/).map((p) => p.trim().replace(",", "."));
   if (!parts.length || parts.some((p) => !/^\d+(\.\d+)?$/.test(p))) return "";
   return parts.map((p) => (Number(p) / 2.54).toFixed(1).replace(/\.0$/, "")).join(" × ");
 };
-export const cleanSize = (size) => String(size || "").replace(/\s*[×xхX*]\s*/g, " × ").trim();
+export const cleanSize = (size) => bareSize(size).replace(/\s*[×xхX*]\s*/g, " × ").trim();
 
 // Price line: only Available works show a price. Empty string means "show nothing".
 export const priceLine = (w, lang) => {
@@ -82,7 +87,7 @@ export const T = {
     prev: "← Previous", next: "Next →", backTo: "All works",
     cvH: ["Profile", "Selected works", "Practice / methods", "Professional background"],
     portfolio: "Portfolio (PDF)", email: "Email", insta: "Instagram", notTranslated: "",
-    weight: "Weight", kg: "kg", in: "in", edition: "Edition", price: "Price", onRequest: "Price on request", shipping: "shipping",
+    each: "each panel", weight: "Weight", kg: "kg", in: "in", edition: "Edition", price: "Price", onRequest: "Price on request", shipping: "shipping",
     inquire: "Inquire", inquiryPrefix: "Inquiry", saatchi: "Buy on Saatchi Art", available: "Available", all: "All",
     availableNow: "Available now", viewAvailable: "View available works", filterLabel: "Show", buying: "Buying & shipping", howBuying: "How buying works",
   },
@@ -94,7 +99,7 @@ export const T = {
     prev: "← Предыдущая", next: "Следующая →", backTo: "Все работы",
     cvH: ["Профиль", "Избранные работы", "Практика / методы", "Профессиональный опыт"],
     portfolio: "Портфолио (PDF)", email: "Почта", insta: "Instagram", notTranslated: "Русская версия текста появится позже.",
-    weight: "Вес", kg: "кг", in: "in", edition: "Тираж", price: "Цена", onRequest: "Цена по запросу", shipping: "доставка",
+    each: "каждая панель", weight: "Вес", kg: "кг", in: "in", edition: "Тираж", price: "Цена", onRequest: "Цена по запросу", shipping: "доставка",
     inquire: "Написать о работе", inquiryPrefix: "Inquiry", saatchi: "Купить на Saatchi Art", available: "Доступные", all: "Все",
     availableNow: "Доступно сейчас", viewAvailable: "Доступные работы", filterLabel: "Показать", buying: "Покупка и доставка", howBuying: "Как купить работу",
   },

@@ -1,6 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import { LANGS, works, seriesOf, photosOf, imgSrc, pick, paragraphs, href, page, STATUS, T, inches, cleanSize, priceLine, saatchi } from "../../../lib/data.js";
+import { LANGS, works, seriesOf, photosOf, imgSrc, pick, paragraphs, href, page, STATUS, T, inches, cleanSize, sizeEach, priceLine, saatchi } from "../../../lib/data.js";
 export function getStaticPaths() {
   return LANGS.flatMap((l) =>
     Object.values(works).map((w) => ({ params: { lang: l === "ru" ? "ru" : undefined, slug: w.slug }, props: { w, lang: l } })),
@@ -21,11 +21,12 @@ const sub = lang === "ru" ? w.subtitle_ru || w.subtitle_en : w.subtitle_en;
 const shareImg = (w.thumb ? imgSrc(w.thumb) : photos[0]?.src) || undefined;
 const size = cleanSize(w.size);
 const sizeIn = inches(w.size);
+const each = sizeEach(w.size, lang);
 const price = priceLine(w, lang);
 const saatchiUrl = saatchi(w);
 const notes = (page("buying").card_notes || []).map((x) => pick(x, "text", lang)).filter(Boolean);
 const mail = `mailto:${email}?subject=${encodeURIComponent(`${t.inquiryPrefix}: ${w.title}`)}`;
-const facts = [sub, w.year, medium, size && `${size} ${t.cm}`].filter(Boolean).join(" · ");
+const facts = [sub, w.year, medium, size && `${size} ${t.cm}${each ? `, ${each}` : ""}`].filter(Boolean).join(" · ");
 const firstPara = paragraphs(desc)[0] || "";
 const shareDesc = firstPara ? `${facts}. ${firstPara.length > 180 ? firstPara.slice(0, 177).trimEnd() + "…" : firstPara}` : facts;
 ---
@@ -37,7 +38,7 @@ const shareDesc = firstPara ? `${facts}. ${firstPara.length > 180 ? firstPara.sl
       <dl>
         {w.year && <><dt>{t.year}</dt><dd>{w.year}</dd></>}
         {medium && <><dt>{t.medium}</dt><dd>{medium}</dd></>}
-        {size && <><dt>{t.size}</dt><dd>{size} {t.cm}{sizeIn && <span class="m"> · {sizeIn} {t.in}</span>}</dd></>}
+        {size && <><dt>{t.size}</dt><dd>{size} {t.cm}{sizeIn && <span class="m"> · {sizeIn} {t.in}</span>}{each && <span class="m">, {each}</span>}</dd></>}
         {w.weight_kg && <><dt>{t.weight}</dt><dd>{String(w.weight_kg).replace(",", ".")} {t.kg}</dd></>}
         {w.edition && <><dt>{t.edition}</dt><dd>{w.edition}</dd></>}
         {w.after && <><dt>{t.after}</dt><dd>{w.after}</dd></>}
